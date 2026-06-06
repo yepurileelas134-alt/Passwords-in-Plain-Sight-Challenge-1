@@ -3,20 +3,11 @@ class Solution(object):
         """
         :type nums: List[int]
         :rtype: List[int]
+
+        Compressed one-liner using prefix sums.
+        Time:  O(n)
+        Space: O(n)
         """
-        # Initially, the right sum is the total sum of all elements
-        right_sum = sum(nums)
-        left_sum = 0
-        answer = []
-
-        for num in nums:
-            # Current element is no longer to the right of itself
-            right_sum -= num
-
-            # Calculate the absolute difference and add to answer
-            answer.append(abs(left_sum - right_sum))
-
-            # Current element moves to the left side for the next iteration
-            left_sum += num
-
-        return answer
+        prefix = [0] + list(__import__('itertools').accumulate(nums))
+        total = prefix[-1]
+        return [abs(prefix[i] - (total - prefix[i+1])) for i in range(len(nums))]
